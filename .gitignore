@@ -1,0 +1,25 @@
+# Tool binaries, models and environments — install separately
+*-venv/
+venv/
+node_modules/
+piper-voices/
+whisper-models/
+auto-editor
+*.onnx
+*.onnx.json
+
+# Media and renders
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.srt
+output/
+
+# Reference voice recordings never go in git
+*-ref.wav
+
+# Secrets / local config
+.env
+*.key
+__pycache__/
