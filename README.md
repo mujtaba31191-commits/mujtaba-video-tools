@@ -4,6 +4,8 @@ My personal video-editing toolchain — the scripts behind my YouTube Shorts,
 kids' rhyme videos, and promo edits. Built and used by **Mujtaba Amin**
 (Shopian, Jammu & Kashmir).
 
+🌐 Website: https://mujtaba31191-commits.github.io/mujtaba-video-tools/
+
 ## The pipeline
 
 ```
