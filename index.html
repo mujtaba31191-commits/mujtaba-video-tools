@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mujtaba Video Tools — Mujtaba Amin</title>
+<meta name="description" content="Mujtaba Amin's video-editing toolchain: Piper TTS narration, Auto-Editor silence trim, faster-whisper English subtitles, FFmpeg assembly, GSAP/HyperFrames/Remotion animation and F5-TTS voice cloning.">
+<style>
+  :root{
+    --bg:#07090f; --panel:#0d1119; --line:#1c2436;
+    --cyan:#00f0ff; --amber:#f5b041; --text:#e8edf5; --muted:#93a1b8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header{padding:84px 0 56px;text-align:center;background:radial-gradient(720px 340px at 50% -60px,rgba(0,240,255,.16),transparent 70%),radial-gradient(560px 300px at 85% 0,rgba(245,176,65,.10),transparent 70%)}
+  .kicker{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--amber);font-weight:700}
+  h1{font-size:clamp(38px,7vw,64px);line-height:1.08;margin:16px 0 14px}
+  h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:640px;margin:0 auto;font-size:18px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line)}
+  .btn.primary{background:var(--cyan);color:#04141a;border-color:var(--cyan)}
+  .btn.primary:hover{text-decoration:none;filter:brightness(1.1)}
+  .btn.ghost{color:var(--text);background:var(--panel)}
+  section{padding:44px 0}
+  h2{font-size:28px;margin-bottom:8px}
+  .lead{color:var(--muted);margin-bottom:24px;max-width:680px}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+  .step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .step b{display:block;color:var(--cyan);margin-bottom:4px}
+  .step span{color:var(--muted);font-size:14px}
+  .arrow{align-self:center;color:var(--amber);font-weight:800}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .18s ease,border-color .18s ease}
+  .card:hover{transform:translateY(-3px);border-color:var(--cyan)}
+  .card h3{font-size:17px}
+  .ver{color:var(--amber);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .card p{color:var(--muted);font-size:14px;margin-top:6px}
+  pre{background:#0a0e16;border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;font-size:14px;line-height:1.55}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .rule{border-left:3px solid var(--amber);background:var(--panel);border-radius:0 14px 14px 0;padding:16px 18px;color:var(--muted)}
+  .rule b{color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Shopian · Jammu &amp; Kashmir</div>
+    <h1>Mujtaba <span class="grad">Video Tools</span></h1>
+    <p class="sub">The toolchain behind my YouTube Shorts, kids' rhyme videos and promo edits — narration, silence trimming, English subtitles and animated titles, in one pipeline.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/mujtaba31191-commits/mujtaba-video-tools">View the code on GitHub</a>
+      <a class="btn ghost" href="https://www.youtube.com/shorts/nVo7V4bvDGE">Watch a Short made with it</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>The pipeline</h2>
+    <p class="lead">A JSON spec goes in, a finished vertical video comes out.</p>
+    <div class="flow">
+      <div class="step"><b>Piper TTS</b><span>Hindi &amp; English narration, fully offline</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>FFmpeg</b><span>Scene assembly, captions, loudness, export</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Auto-Editor</b><span>Silent gaps trimmed automatically</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>faster-whisper</b><span>English subtitles, Hindi translated</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The tools</h2>
+    <p class="lead">Eight tools, each doing one job well.</p>
+    <div class="grid">
+      <div class="card"><div class="ver">v1.9.3</div><h3>Piper TTS</h3><p>Offline narration — Hindi in the Pratham voice, English in Lessac.</p></div>
+      <div class="card"><div class="ver">v31.13.0</div><h3>Auto-Editor</h3><p>Cuts silent gaps so Shorts stay tight and watchable.</p></div>
+      <div class="card"><div class="ver">v1.2.1</div><h3>faster-whisper</h3><p>Transcription and subtitles, always delivered in English.</p></div>
+      <div class="card"><div class="ver">v9.1</div><h3>FFmpeg</h3><p>Assembly, burned captions, loudnorm and final export.</p></div>
+      <div class="card"><div class="ver">v3.15.1</div><h3>GSAP</h3><p>Smooth animation for titles and tool cards.</p></div>
+      <div class="card"><div class="ver">v0.10.81</div><h3>HyperFrames</h3><p>HTML compositions rendered straight to MP4.</p></div>
+      <div class="card"><div class="ver">v4.0.552</div><h3>Remotion</h3><p>React-based video scenes with spring animation.</p></div>
+      <div class="card"><div class="ver">v1.2.1</div><h3>F5-TTS</h3><p>Voice cloning for special videos, from a 10-second reference.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Use it</h2>
+    <p class="lead">The main renderer takes a JSON spec of scenes and produces the finished video, subtitles included.</p>
+    <pre><code>python3 scripts/render_video.py examples/example-spec.json output.mp4
+
+# Quick narration (Hindi lines in Devanagari)
+scripts/piper-say.sh "नमस्ते, शोपियां में आपका स्वागत है" voice.wav hi
+
+# English subtitles for any video
+python3 scripts/transcribe.py video.mp4 hi</code></pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Rules it follows</h2>
+    <p class="lead">Small rules, applied on every single render.</p>
+    <div class="rules">
+      <div class="rule"><b>Subtitles always in English</b> — Hindi audio is translated, never left untranslated.</div>
+      <div class="rule"><b>Failures never break a render</b> — if trimming or subtitles fail, the original video is kept.</div>
+      <div class="rule"><b>Payoff early</b> — Shorts open with action, not logos.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Built by <b>Mujtaba Amin</b> · Video editor &amp; creator, Shopian<br>
+    <a href="https://github.com/mujtaba31191-commits/mujtaba-video-tools">github.com/mujtaba31191-commits/mujtaba-video-tools</a>
+  </div>
+</footer>
+</body>
+</html>
